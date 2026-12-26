@@ -10,15 +10,23 @@ Published at [todhilton.com/research](https://todhilton.com/research/).
 
 ## Adding a new research note
 
-1. Fetch the Claude Artifact and strip the claude.ai iframe/frame-runtime wrapper,
-   keeping the raw `<title>`, inline `<style>`, and body content.
-2. Save it as `<slug>/index.html` in this repo.
-3. Add a back-link to the landing page inside the new page itself, right after the
-   opening `<div class="shell">` (or equivalent top-level wrapper):
-   `<a class="back-link" href="/research/">&larr; Research</a>` — see
-   `leaving-lightroom/index.html` for the accompanying `.back-link` CSS to copy in.
-4. Add `<meta name="robots" content="noindex, nofollow">` to its `<head>`.
-5. Add one entry to the list in the root `index.html`, linking to `/research/<slug>/`
-   (paths must be prefixed with `/research/` — this is a project page under
-   todhilton.com, not its own host, so a bare `/<slug>/` resolves to the domain root).
-6. Commit and push.
+New pages are built with the `research-page` Claude Code skill
+(`~/Claude/global-skills/research-page/`). Each change arrives as a pull request on a
+`research/<slug>` branch. Review it, and merge it yourself to publish.
+
+To add one by hand:
+
+1. Write the page body, everything from `<body>` to `</html>`, starting from the skill's
+   `templates/body.html`. It must include the back-link
+   `<a class="back-link" href="/research/">&larr; Research</a>`.
+2. Run `python3 ~/Claude/global-skills/research-page/scripts/new_page.py --slug <slug>
+   --title "<Title>" --meta "<Month YYYY>" --desc "<summary>" --body <file>`. It adds the
+   shared `<head>` and CSS (copied from `leaving-lightroom/index.html`, including the
+   `noindex` meta tag), checks the HTML, and lists the page at the top of the root
+   `index.html`. Links use the `/research/<slug>/` prefix because this is a project page
+   under todhilton.com, not its own host.
+3. Commit `<slug>/index.html` and `index.html` on a branch, then open a PR.
+
+To bring in an old Claude Artifact instead, strip the claude.ai iframe/frame-runtime
+wrapper, keep the raw `<title>`, `<style>` and body, and add the back-link, the `noindex`
+meta tag and the landing-page entry as above.
