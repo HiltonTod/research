@@ -11,7 +11,7 @@ Published at [todhilton.com/research](https://todhilton.com/research/).
 ## Adding a new research note
 
 New pages are built with the `research-page` Claude Code skill
-(`~/Claude/global-skills/research-page/`). Each change arrives as a pull request on a
+(`~/GitHub/claude-skills/research-page/`). Each change arrives as a pull request on a
 `research/<slug>` branch. Review it, and merge it yourself to publish.
 
 To add one by hand:
@@ -19,7 +19,7 @@ To add one by hand:
 1. Write the page body, everything from `<body>` to `</html>`, starting from the skill's
    `templates/body.html`. It must include the back-link
    `<a class="back-link" href="/research/">&larr; Research</a>`.
-2. Run `python3 ~/Claude/global-skills/research-page/scripts/new_page.py --slug <slug>
+2. Run `python3 ~/GitHub/claude-skills/research-page/scripts/new_page.py --slug <slug>
    --title "<Title>" --meta "<Month YYYY>" --desc "<summary>" --body <file>`. It adds the
    shared `<head>` and CSS (copied from `leaving-lightroom/index.html`, including the
    `noindex` meta tag), checks the HTML, and lists the page at the top of the root
