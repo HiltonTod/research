@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kindle to Kobo — Switching E-Readers</title>
+<style>
+  :root {
+    --ground:      #F1F3F3;
+    --surface:     #FAFBFB;
+    --surface-alt: #E7EBEB;
+    --ink:         #16191B;
+    --ink-soft:    #40484A;
+    --grey:        #6B7376;
+    --rule:        #CFD6D6;
+    --accent:      #17646E;
+    --accent-soft: #DCEBED;
+    --keep:        #2E6B52;
+    --part:        #8A6520;
+    --loss:        #97402F;
+    --keep-bg:     #E2EEE8;
+    --part-bg:     #F3EAD8;
+    --loss-bg:     #F3E2DE;
+
+    --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+    --measure: 68ch;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:      #121516;
+      --surface:     #1A1E20;
+      --surface-alt: #23292B;
+      --ink:         #E4E7E7;
+      --ink-soft:    #B4BCBD;
+      --grey:        #8B9496;
+      --rule:        #2E3537;
+      --accent:      #55B0BB;
+      --accent-soft: #163236;
+      --keep:        #63B98F;
+      --part:        #D3A053;
+      --loss:        #E08573;
+      --keep-bg:     #163025;
+      --part-bg:     #33280F;
+      --loss-bg:     #351E19;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #121516;
+    --surface:     #1A1E20;
+    --surface-alt: #23292B;
+    --ink:         #E4E7E7;
+    --ink-soft:    #B4BCBD;
+    --grey:        #8B9496;
+    --rule:        #2E3537;
+    --accent:      #55B0BB;
+    --accent-soft: #163236;
+    --keep:        #63B98F;
+    --part:        #D3A053;
+    --loss:        #E08573;
+    --keep-bg:     #163025;
+    --part-bg:     #33280F;
+    --loss-bg:     #351E19;
+  }
+
+  :root[data-theme="light"] {
+    --ground:      #F1F3F3;
+    --surface:     #FAFBFB;
+    --surface-alt: #E7EBEB;
+    --ink:         #16191B;
+    --ink-soft:    #40484A;
+    --grey:        #6B7376;
+    --rule:        #CFD6D6;
+    --accent:      #17646E;
+    --accent-soft: #DCEBED;
+    --keep:        #2E6B52;
+    --part:        #8A6520;
+    --loss:        #97402F;
+    --keep-bg:     #E2EEE8;
+    --part-bg:     #F3EAD8;
+    --loss-bg:     #F3E2DE;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 6rem;
+  }
+
+  @media (min-width: 1100px) {
+    .shell {
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 4rem;
+      padding-top: 5rem;
+    }
+  }
+
+  /* ---- back link ---- */
+
+  .back-link {
+    grid-column: 1 / -1;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--grey);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    width: fit-content;
+  }
+
+  .back-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ---- section rail ---- */
+
+  .rail { display: none; }
+
+  @media (min-width: 1100px) {
+    .rail {
+      display: block;
+      position: sticky;
+      top: 3rem;
+      align-self: start;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+  }
+
+  .rail-title {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rail ol {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .rail a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .rail a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ---- flow ---- */
+
+  .flow {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  .masthead { display: flex; flex-direction: column; gap: 1rem; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(2.1rem, 5.5vw, 3.1rem);
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    max-width: 20ch;
+  }
+
+  .standfirst {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+
+  .byline {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--grey);
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+  }
+
+  section { display: flex; flex-direction: column; gap: 1.1rem; scroll-margin-top: 2rem; }
+
+  h2 {
+    font-family: var(--display);
+    font-size: 1.72rem;
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    max-width: 26ch;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  h3 {
+    font-family: var(--body);
+    font-size: 0.95rem;
+    font-weight: 650;
+    letter-spacing: 0.005em;
+    margin-top: 0.5rem;
+  }
+
+  p, li { max-width: var(--measure); }
+  p { color: var(--ink-soft); }
+  strong { color: var(--ink); font-weight: 640; }
+
+  a { color: var(--accent); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  ul.bullets, ol.bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-left: 1.15rem;
+    color: var(--ink-soft);
+  }
+  ul.bullets { list-style: none; }
+  ul.bullets > li { position: relative; }
+  ul.bullets > li::before {
+    content: "";
+    position: absolute;
+    left: -1.15rem;
+    top: 0.68em;
+    width: 5px; height: 5px;
+    background: var(--grey);
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.855em;
+    background: var(--surface-alt);
+    padding: 0.12em 0.36em;
+    border-radius: 2px;
+    word-break: break-word;
+  }
+
+  /* ---- verdict chips ---- */
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.16rem 0.46rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; flex: none; }
+  .chip--keep { color: var(--keep); background: var(--keep-bg); }
+  .chip--keep::before { background: var(--keep); }
+  .chip--part { color: var(--part); background: var(--part-bg); }
+  .chip--part::before { background: var(--part); }
+  .chip--loss { color: var(--loss); background: var(--loss-bg); }
+  .chip--loss::before { background: var(--loss); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    align-items: center;
+  }
+  .legend > span { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+  /* ---- tables ---- */
+
+  .scroll {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--surface);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 540px;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  thead th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--grey);
+    font-weight: 400;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface-alt);
+    white-space: nowrap;
+  }
+
+  tbody td, tbody th {
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    text-align: left;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
+  tbody th { color: var(--ink); font-weight: 600; }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+  td .price { font-family: var(--mono); font-size: 0.9em; white-space: nowrap; }
+
+  /* ---- callouts ---- */
+
+  .note {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.15rem 1.35rem;
+    border-radius: 3px;
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+  }
+  .note p, .note li { max-width: 62ch; }
+
+  .note--warn { border-left-color: var(--part); background: var(--part-bg); }
+  .note--warn p, .note--warn li { color: var(--ink); }
+
+  .note-label {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .note--warn .note-label { color: var(--part); }
+
+  .unverified {
+    border: 1px dashed var(--rule);
+    border-radius: 3px;
+    padding: 1.25rem 1.4rem;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* ---- steps (a real sequence, so it earns numbering) ---- */
+
+  .steps { display: flex; flex-direction: column; gap: 1.5rem; counter-reset: step; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .step::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    padding-top: 0.12rem;
+    border-top: 2px solid var(--accent);
+  }
+
+  .step-body { display: flex; flex-direction: column; gap: 0.55rem; }
+  .step-body h3 { margin-top: 0; }
+
+  /* ---- verdict cards ---- */
+
+  .picks { display: flex; flex-direction: column; gap: 1rem; }
+
+  .pick {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+
+  .pick-rank {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .pick-name { font-family: var(--display); font-size: 1.28rem; line-height: 1.25; }
+  .pick-name .cost { font-family: var(--mono); font-size: 0.72rem; color: var(--grey); letter-spacing: 0.03em; }
+  .pick--lead { border-left: 3px solid var(--accent); }
+  .pick--lead .pick-rank { color: var(--accent); }
+  .pick--avoid .pick-name { color: var(--ink-soft); }
+
+  .pick--chosen { border-left: 3px solid var(--keep); background: var(--keep-bg); }
+  .pick--chosen .pick-rank { color: var(--keep); }
+
+  .decision {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.3rem 1.5rem;
+    border: 1px solid var(--keep);
+    border-left: 4px solid var(--keep);
+    border-radius: 3px;
+    background: var(--keep-bg);
+  }
+
+  .decision-label {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--keep);
+  }
+
+  .decision-headline {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .decision dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.3rem 1.1rem;
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+  }
+  .decision dt {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding-top: 0.18em;
+  }
+  .decision dd { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .sources { font-size: 0.83rem; color: var(--grey); max-width: var(--measure); }
+  .sources a { color: var(--grey); }
+  .sources a:hover { color: var(--accent); }
+
+  footer {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.83rem;
+    color: var(--grey);
+    max-width: var(--measure);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <a class="back-link" href="/research/">&larr; Research</a>
+
+  <nav class="rail" aria-label="Sections">
+    <div class="rail-title">Contents</div>
+    <ol>
+      <li><a href="#timing">Why now</a></li>
+      <li><a href="#wishlist">The wish list, checked</a></li>
+      <li><a href="#compare">Side by side</a></li>
+      <li><a href="#pros-cons">Pros and cons</a></li>
+      <li><a href="#library">Your Kindle library</a></li>
+      <li><a href="#alternatives">Alternatives</a></li>
+      <li><a href="#verdict">Where this lands</a></li>
+      <li><a href="#unverified">Still open</a></li>
+    </ol>
+  </nav>
+
+  <main class="flow">
+
+    <header class="masthead">
+      <div class="eyebrow">Device comparison</div>
+      <h1>Kindle to Kobo</h1>
+      <p class="standfirst">An eight-year-old Kindle Paperwhite, hundreds of Kindle purchases, a separate collection of EPUB, PDF and comic files in OneDrive, and a Kobo Libra Colour that ticks most of the boxes. What you gain, what you give up, and what happens to the books.</p>
+      <div class="byline">
+        <span>Researched 26 December 2026</span>
+        <span>Current: Kindle Paperwhite 10th gen · bought 17 Sep 2018</span>
+        <span>Considering: Kobo Libra Colour + Kobo Stylus 2</span>
+        <span>US store</span>
+      </div>
+    </header>
+
+    <section id="timing">
+      <h2>Why now: the Paperwhite's guaranteed updates end on 31 December</h2>
+      <div class="note note--warn">
+        <span class="note-label">Five days out</span>
+        <p>Amazon lists <strong>31 December 2026</strong> as the minimum security-update date for the 2018 Paperwhite. That's a minimum, not a shut-off. Amazon may keep patching it, and nothing announced so far stops it opening books or reaching the Kindle Store on 1 January.</p>
+        <p>The more practical change came in June 2026. Firmware 5.18.1.1.1 hardened the DRM on 10th-generation Kindles. It doesn't affect reading, but it closed the main loophole people used to get their own books off the device (see <a href="#library">Your Kindle library</a>).</p>
+      </div>
+      <p>So there's no emergency. The Paperwhite will keep working as a reader. But it's at the end of its support life, which makes this a sensible moment to choose what replaces it.</p>
+    </section>
+
+    <section id="wishlist">
+      <h2>The wish list, checked against what the Libra Colour actually does</h2>
+      <div class="legend">
+        <span><span class="chip chip--keep">Yes</span> as described</span>
+        <span><span class="chip chip--part">Partly</span> with a catch</span>
+        <span><span class="chip chip--loss">No</span> not as described</span>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>You wanted</th><th>Reality</th><th></th></tr></thead>
+          <tbody>
+            <tr><th>Integrated stylus for marking up books</th>
+              <td>The pen <strong>isn't included or built in</strong>. The Kobo Stylus 2 is a separate <span class="price">$69.99</span> purchase, with no slot on the reader to store it. Markup itself works: handwriting and highlights in Kobo books and sideloaded EPUBs, and ink saved into unprotected PDFs. One catch: handwritten notes in an EPUB reportedly stay on that one device and can't be exported. Notes in PDFs travel with the file.</td>
+              <td><span class="chip chip--part">Partly</span></td></tr>
+            <tr><th>32 GB storage</th>
+              <td>Yes, 32 GB.</td>
+              <td><span class="chip chip--keep">Yes</span></td></tr>
+            <tr><th>Physical page-turn buttons</th>
+              <td>Yes, two buttons on the wide side bezel. The screen rotates for left- or right-handed use. This is the feature the Paperwhite never had.</td>
+              <td><span class="chip chip--keep">Yes</span></td></tr>
+            <tr><th>Works with Google Drive</th>
+              <td>Yes, and Dropbox too. Link an account and books or PDFs dropped into a folder appear on the reader. The cheaper Clara Colour lacks Google Drive, so this is a reason to pick the Libra specifically.</td>
+              <td><span class="chip chip--keep">Yes</span></td></tr>
+            <tr><th>Audiobooks over Bluetooth earbuds</th>
+              <td>Yes, but <strong>only audiobooks bought from Kobo's own store</strong>. It won't play Audible titles, or library audiobooks from Libby (Libby ebooks do work).</td>
+              <td><span class="chip chip--part">Partly</span></td></tr>
+            <tr><th>Waterproof to 2 m</th>
+              <td>Yes, rated IPX8 for 2 m for up to 60 minutes. Your Paperwhite has the same rating, so this isn't an upgrade.</td>
+              <td><span class="chip chip--keep">Yes</span></td></tr>
+            <tr><th>Colour (nice to have)</th>
+              <td>Kaleido 3 colour e-ink: 300 ppi in black and white, 150 ppi in colour. The colours are soft and muted, like a newspaper print, not a tablet. The page is also a touch greyer than a black-and-white screen. It's good for covers, comics, highlight colours and coloured pen.</td>
+              <td><span class="chip chip--part">Partly</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>Side by side</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th></th><th>Your Paperwhite (2018)</th><th>Kobo Libra Colour</th></tr></thead>
+          <tbody>
+            <tr><th>Screen</th><td>6″, 300 ppi, black and white</td><td>7″, 300 ppi black and white / 150 ppi colour</td></tr>
+            <tr><th>Page turns</th><td>Touch only</td><td>Touch plus physical buttons</td></tr>
+            <tr><th>Stylus</th><td>None</td><td>Kobo Stylus 2, sold separately</td></tr>
+            <tr><th>Storage</th><td>8 or 32 GB, depending on the model bought</td><td>32 GB</td></tr>
+            <tr><th>Water</th><td>IPX8</td><td>IPX8</td></tr>
+            <tr><th>Your own files</th><td>Send to Kindle (email or app) converts EPUB. No native EPUB, CBZ or Google Drive.</td><td>Native EPUB, KEPUB, PDF, CBZ/CBR and DRM-free MOBI. Sideload by USB, Google Drive or Dropbox.</td></tr>
+            <tr><th>Library loans</th><td>Libby, through Amazon (US)</td><td>OverDrive built in, so you borrow on the device. Ebooks only.</td></tr>
+            <tr><th>Audiobooks</th><td>Audible over Bluetooth</td><td>Kobo store only, over Bluetooth</td></tr>
+            <tr><th>Store and subscription</th><td>Kindle Store, Kindle Unlimited</td><td>Kobo Store, Kobo Plus</td></tr>
+            <tr><th>Software support</th><td>Minimum guarantee ends 31 Dec 2026</td><td>Current model, released 2024</td></tr>
+            <tr><th>Price</th><td>Owned</td><td><span class="price">$259.99</span> + <span class="price">$69.99</span> stylus ≈ <span class="price">$330</span> list</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The Libra Colour's price went up $30 in May 2026. Earlier reviews quoting $219–229 are out of date. Sale prices do happen, so check before buying.</p>
+    </section>
+
+    <section id="pros-cons">
+      <h2>Pros and cons</h2>
+
+      <h3>Kobo Libra Colour</h3>
+      <ul class="bullets">
+        <li><strong>Pro:</strong> Page-turn buttons and a larger 7″ screen. Comfortable one-handed reading.</li>
+        <li><strong>Pro:</strong> Writing in books: margin notes, coloured highlights, and ink on PDFs that you can copy back to a computer.</li>
+        <li><strong>Pro:</strong> An open format. Your OneDrive collection of EPUB, PDF and CBZ files works as-is, with no conversion and no emailing files to Amazon. Google Drive sync makes adding books nearly effortless.</li>
+        <li><strong>Pro:</strong> Library ebooks built in. Borrow from your library on the device without a phone.</li>
+        <li><strong>Pro:</strong> Books bought from Kobo mostly use Adobe or Kobo DRM, which is a less locked-in ecosystem than Amazon's. Kobo also sells many DRM-free titles.</li>
+        <li><strong>Con:</strong> It doesn't read your Kindle purchases. This is the big one; see the next section.</li>
+        <li><strong>Con:</strong> The stylus costs extra, and the reader has nowhere to keep it.</li>
+        <li><strong>Con:</strong> The colour screen makes black-and-white text slightly less crisp and the page slightly greyer than a mono screen. Page turns are reportedly a touch slower than a current Paperwhite.</li>
+        <li><strong>Con:</strong> Audiobooks are limited to Kobo's store. No Audible, and no library audiobooks.</li>
+        <li><strong>Con:</strong> Handwritten notes in EPUBs reportedly can't be exported or synced to other devices.</li>
+      </ul>
+
+      <h3>Staying with Kindle (keep the Paperwhite, or a newer Kindle)</h3>
+      <ul class="bullets">
+        <li><strong>Pro:</strong> All your purchases, highlights and reading positions are already there, and stay synced across devices and apps.</li>
+        <li><strong>Pro:</strong> Audible integration and Kindle Unlimited, if you use either.</li>
+        <li><strong>Pro:</strong> No cost, if you keep the Paperwhite.</li>
+        <li><strong>Con:</strong> No buttons, no stylus, no colour on the Paperwhite. Its support guarantee ends this week.</li>
+        <li><strong>Con:</strong> A closed format. EPUBs have to go through Send to Kindle, comics are awkward, and there's no Google Drive.</li>
+        <li><strong>Con:</strong> Amazon keeps tightening control. USB download of your books was removed in February 2025, and the DRM was hardened in 2026. Every new purchase adds to the lock-in.</li>
+      </ul>
+    </section>
+
+    <section id="library">
+      <h2>Your Kindle library: it won't move over wholesale</h2>
+      <p>Kindle purchases are licences to read the book through Amazon's apps and devices. The files are encrypted with Amazon's DRM and the Kobo can't open them. There's no Amazon tool to export a library to another store. So hundreds of books won't transfer in one go, but none of them are lost either.</p>
+
+      <div class="note">
+        <span class="note-label">The realistic plan: a split library</span>
+        <p>Read new books on the Kobo, and keep your Kindle books readable in the Kindle app. That works on a phone, tablet or Mac, and on the Paperwhite for as long as it lasts. Move over individual titles where you legitimately can.</p>
+      </div>
+
+      <h3>What you can legitimately move</h3>
+      <ul class="bullets">
+        <li><strong>DRM-free Kindle books, as EPUB or PDF.</strong> Since 20 January 2026, Amazon lets buyers download an EPUB or PDF of a Kindle book if the publisher has opted that title in. In practice that's mostly independent, self-published (KDP) books. Big-publisher titles (Penguin Random House, HarperCollins and the like) stay locked. Check each title under <em>Manage Your Content and Devices</em> on Amazon. Anything with a download option can go straight into your Google Drive folder.</li>
+        <li><strong>Everything already in OneDrive.</strong> Your existing EPUB, PDF and comic files, the collection we renamed, open on the Kobo natively.</li>
+        <li><strong>Books bought elsewhere.</strong> Publisher and author stores, Humble Bundle, Tor and similar sources often sell DRM-free EPUBs.</li>
+        <li><strong>Re-buying favourites.</strong> For the handful of Kindle books you'd want to annotate or reread, buy the Kobo edition. Watch for Kobo sales.</li>
+        <li><strong>Library loans.</strong> Many titles you'd otherwise re-buy can simply be borrowed through the Kobo's built-in OverDrive.</li>
+      </ul>
+
+      <h3>What you can't easily move</h3>
+      <ul class="bullets">
+        <li><strong>USB backup is gone.</strong> Amazon removed "Download &amp; Transfer via USB" on 26 February 2025, so the website no longer gives you book files.</li>
+        <li><strong>DRM removal.</strong> Tools exist, usually Calibre with third-party plugins, that strip Kindle DRM so a book can be converted to EPUB. It's against Amazon's terms. In the US, the DMCA's anti-circumvention rule (§1201) has no general personal-use exception, so it's legally risky even for books you paid for. It's also getting harder: firmware 5.18.1.1.1 and later close the usual route, and the plugins break after Amazon updates. This page doesn't recommend it.</li>
+        <li><strong>Highlights and notes.</strong> Your Kindle highlights stay with Amazon, at read.amazon.com/notebook. They can be viewed and copied there, but they won't come across into Kobo books.</li>
+      </ul>
+    </section>
+
+    <section id="alternatives">
+      <h2>Alternatives worth a glance before buying</h2>
+      <ul class="bullets">
+        <li><strong>Kobo Clara Colour.</strong> Cheaper and 6″, but no stylus support, no page-turn buttons and no Google Drive. It misses too much of your list.</li>
+        <li><strong>Kindle Scribe.</strong> Amazon's stylus reader comes with the pen and keeps your whole Kindle library. The trade-offs: it's much larger and pricier, has no page-turn buttons, and you stay inside Amazon's ecosystem.</li>
+        <li><strong>Kindle Colorsoft.</strong> Colour e-ink with your Kindle library intact, but no stylus and no buttons.</li>
+      </ul>
+      <p>I haven't verified current prices for the Kindle alternatives. They're listed only for what each one trades away.</p>
+    </section>
+
+    <section id="verdict">
+      <h2>Where this lands</h2>
+      <div class="picks">
+        <div class="pick pick--lead">
+          <span class="pick-rank">Best fit for the wish list</span>
+          <div class="pick-name">Kobo Libra Colour + Stylus 2 <span class="cost">≈ $330 list</span></div>
+          <p>It does everything on the list except Audible, and an integrated pen. It also handles the files you already own far better than a Kindle does. It only makes sense if you accept a split library: Kindle books stay in the Kindle app, and new reading moves to Kobo.</p>
+        </div>
+        <div class="pick">
+          <span class="pick-rank">If the Kindle library matters most</span>
+          <div class="pick-name">Stay with Kindle</div>
+          <p>Keep the Paperwhite, or move to a Scribe or Colorsoft. You keep everything in one place, but give up the buttons (and the stylus, unless you buy a Scribe) and stay inside Amazon's ecosystem.</p>
+        </div>
+      </div>
+      <h3>Before buying</h3>
+      <ol class="bullets">
+        <li>Look through <em>Manage Your Content and Devices</em> to see how many of your Kindle books offer an EPUB or PDF download. That tells you how much really carries over.</li>
+        <li>List the Kindle books you actually reread or would want to annotate. That's your re-buy or borrow list, and probably far shorter than the full library.</li>
+        <li>Decide how much you use Audible. If it's a lot, plan to keep listening on your phone.</li>
+        <li>Wait for a Kobo sale if you can. Discounts on the reader, or reader-plus-stylus bundles, come up regularly.</li>
+      </ol>
+    </section>
+
+    <section id="unverified">
+      <h2>What's still open</h2>
+      <div class="unverified">
+        <ul class="bullets">
+          <li>Whether your Paperwhite is the 8 GB or 32 GB model. It only matters for the comparison table.</li>
+          <li>Whether handwritten notes in sideloaded EPUBs sync through Kobo's cloud. Reviews disagree, and Kobo's documentation should settle it.</li>
+          <li>What Amazon does with 10th-generation Kindles after 31 December, beyond the minimum date. Nothing has been announced.</li>
+          <li>How many of your Kindle purchases have the DRM-free download option. Only your Amazon account can answer that.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p class="sources">Sources:
+        <a href="https://us.kobobooks.com/products/kobo-libra-colour">Kobo — Libra Colour product page</a> ·
+        <a href="https://help.kobo.com/hc/en-us/articles/15335985512983-Add-books-to-your-eReader-using-Google-Drive">Kobo Help — Google Drive</a> ·
+        <a href="https://help.kobo.com/hc/articles/360033830114-Add-books-to-your-eReader-using-Dropbox">Kobo Help — Dropbox</a> ·
+        <a href="https://help.kobo.com/hc/en-us/articles/360017958774-How-do-I-read-my-eBook-or-listen-to-an-audiobook">Kobo Help — audiobooks</a> ·
+        <a href="https://help.libbyapp.com/en-us/6251.htm">Libby Help — reading on Kobo</a> ·
+        <a href="https://www.moneydeals.com/reviews/e-readers/kobo-libra-colour-review">MoneyDeals — Libra Colour review 2026</a> ·
+        <a href="https://templacity.com/kindle-scribe/kobo-libra-colour/">Templacity — Libra Colour stylus review</a> ·
+        <a href="https://www.mobileread.com/forums/showthread.php?p=4412316">MobileRead — stylus and sideloaded books</a> ·
+        <a href="https://blog.bestbuy.ca/computers-laptops-tablets/ipads-tablets-ereaders-computers-laptops-tablets/kobo-libra-colour-review">Best Buy — Libra Colour review</a> ·
+        <a href="https://digprjsurvey.amazon.com/csad/help/node/GF3LDHSB5YM9BYF7">Amazon — Kindle security update dates</a> ·
+        <a href="https://www.techrepublic.com/article/news-kindle-10th-generation-security-updates-2026/">TechRepublic — 10th-gen Kindle updates</a> ·
+        <a href="https://blog.the-ebook-reader.com/2026/06/12/amazon-locking-down-10th-gen-kindles-with-new-software-update/">The eBook Reader — 10th-gen lockdown update</a> ·
+        <a href="https://kindlepreneur.com/amazon-drm-epub-downloads/">Kindlepreneur — EPUB/PDF downloads</a> ·
+        <a href="https://www.publishersweekly.com/pw/newsbrief/index.html?record=5675">Publishers Weekly — DRM-free downloads</a> ·
+        <a href="https://bgr.com/2150968/can-you-back-up-books-from-kindle/">BGR — backing up Kindle books</a> ·
+        <a href="https://techcrunch.com/2026/11/30/i-love-my-kindle-i-hate-amazon-can-i-switch-to-kobo/">TechCrunch — switching to Kobo</a>
+      </p>
+      <p>Researched with Claude, 26 December 2026. Prices are US list prices as of late 2026. Not legal advice.</p>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>
