@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A Cat Door with a Curfew — Options for Sketch</title>
+<style>
+  :root {
+    --ground:      #F1F3F3;
+    --surface:     #FAFBFB;
+    --surface-alt: #E7EBEB;
+    --ink:         #16191B;
+    --ink-soft:    #40484A;
+    --grey:        #6B7376;
+    --rule:        #CFD6D6;
+    --accent:      #17646E;
+    --accent-soft: #DCEBED;
+    --keep:        #2E6B52;
+    --part:        #8A6520;
+    --loss:        #97402F;
+    --keep-bg:     #E2EEE8;
+    --part-bg:     #F3EAD8;
+    --loss-bg:     #F3E2DE;
+
+    --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+    --measure: 68ch;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:      #121516;
+      --surface:     #1A1E20;
+      --surface-alt: #23292B;
+      --ink:         #E4E7E7;
+      --ink-soft:    #B4BCBD;
+      --grey:        #8B9496;
+      --rule:        #2E3537;
+      --accent:      #55B0BB;
+      --accent-soft: #163236;
+      --keep:        #63B98F;
+      --part:        #D3A053;
+      --loss:        #E08573;
+      --keep-bg:     #163025;
+      --part-bg:     #33280F;
+      --loss-bg:     #351E19;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #121516;
+    --surface:     #1A1E20;
+    --surface-alt: #23292B;
+    --ink:         #E4E7E7;
+    --ink-soft:    #B4BCBD;
+    --grey:        #8B9496;
+    --rule:        #2E3537;
+    --accent:      #55B0BB;
+    --accent-soft: #163236;
+    --keep:        #63B98F;
+    --part:        #D3A053;
+    --loss:        #E08573;
+    --keep-bg:     #163025;
+    --part-bg:     #33280F;
+    --loss-bg:     #351E19;
+  }
+
+  :root[data-theme="light"] {
+    --ground:      #F1F3F3;
+    --surface:     #FAFBFB;
+    --surface-alt: #E7EBEB;
+    --ink:         #16191B;
+    --ink-soft:    #40484A;
+    --grey:        #6B7376;
+    --rule:        #CFD6D6;
+    --accent:      #17646E;
+    --accent-soft: #DCEBED;
+    --keep:        #2E6B52;
+    --part:        #8A6520;
+    --loss:        #97402F;
+    --keep-bg:     #E2EEE8;
+    --part-bg:     #F3EAD8;
+    --loss-bg:     #F3E2DE;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 6rem;
+  }
+
+  @media (min-width: 1100px) {
+    .shell {
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 4rem;
+      padding-top: 5rem;
+    }
+  }
+
+  /* ---- back link ---- */
+
+  .back-link {
+    grid-column: 1 / -1;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--grey);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    width: fit-content;
+  }
+
+  .back-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ---- section rail ---- */
+
+  .rail { display: none; }
+
+  @media (min-width: 1100px) {
+    .rail {
+      display: block;
+      position: sticky;
+      top: 3rem;
+      align-self: start;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+  }
+
+  .rail-title {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rail ol {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .rail a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .rail a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ---- flow ---- */
+
+  .flow {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  .masthead { display: flex; flex-direction: column; gap: 1rem; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(2.1rem, 5.5vw, 3.1rem);
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    max-width: 20ch;
+  }
+
+  .standfirst {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+
+  .byline {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--grey);
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+  }
+
+  section { display: flex; flex-direction: column; gap: 1.1rem; scroll-margin-top: 2rem; }
+
+  h2 {
+    font-family: var(--display);
+    font-size: 1.72rem;
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    max-width: 26ch;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  h3 {
+    font-family: var(--body);
+    font-size: 0.95rem;
+    font-weight: 650;
+    letter-spacing: 0.005em;
+    margin-top: 0.5rem;
+  }
+
+  p, li { max-width: var(--measure); }
+  p { color: var(--ink-soft); }
+  strong { color: var(--ink); font-weight: 640; }
+
+  a { color: var(--accent); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  ul.bullets, ol.bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-left: 1.15rem;
+    color: var(--ink-soft);
+  }
+  ul.bullets { list-style: none; }
+  ul.bullets > li { position: relative; }
+  ul.bullets > li::before {
+    content: "";
+    position: absolute;
+    left: -1.15rem;
+    top: 0.68em;
+    width: 5px; height: 5px;
+    background: var(--grey);
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.855em;
+    background: var(--surface-alt);
+    padding: 0.12em 0.36em;
+    border-radius: 2px;
+    word-break: break-word;
+  }
+
+  /* ---- verdict chips ---- */
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.16rem 0.46rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; flex: none; }
+  .chip--keep { color: var(--keep); background: var(--keep-bg); }
+  .chip--keep::before { background: var(--keep); }
+  .chip--part { color: var(--part); background: var(--part-bg); }
+  .chip--part::before { background: var(--part); }
+  .chip--loss { color: var(--loss); background: var(--loss-bg); }
+  .chip--loss::before { background: var(--loss); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    align-items: center;
+  }
+  .legend > span { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+  /* ---- tables ---- */
+
+  .scroll {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--surface);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 540px;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  thead th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--grey);
+    font-weight: 400;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface-alt);
+    white-space: nowrap;
+  }
+
+  tbody td, tbody th {
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    text-align: left;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
+  tbody th { color: var(--ink); font-weight: 600; }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+  td .price { font-family: var(--mono); font-size: 0.9em; white-space: nowrap; }
+
+  /* ---- callouts ---- */
+
+  .note {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.15rem 1.35rem;
+    border-radius: 3px;
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+  }
+  .note p, .note li { max-width: 62ch; }
+
+  .note--warn { border-left-color: var(--part); background: var(--part-bg); }
+  .note--warn p, .note--warn li { color: var(--ink); }
+
+  .note-label {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .note--warn .note-label { color: var(--part); }
+
+  .unverified {
+    border: 1px dashed var(--rule);
+    border-radius: 3px;
+    padding: 1.25rem 1.4rem;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* ---- steps (a real sequence, so it earns numbering) ---- */
+
+  .steps { display: flex; flex-direction: column; gap: 1.5rem; counter-reset: step; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .step::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    padding-top: 0.12rem;
+    border-top: 2px solid var(--accent);
+  }
+
+  .step-body { display: flex; flex-direction: column; gap: 0.55rem; }
+  .step-body h3 { margin-top: 0; }
+
+  /* ---- verdict cards ---- */
+
+  .picks { display: flex; flex-direction: column; gap: 1rem; }
+
+  .pick {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+
+  .pick-rank {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .pick-name { font-family: var(--display); font-size: 1.28rem; line-height: 1.25; }
+  .pick-name .cost { font-family: var(--mono); font-size: 0.72rem; color: var(--grey); letter-spacing: 0.03em; }
+  .pick--lead { border-left: 3px solid var(--accent); }
+  .pick--lead .pick-rank { color: var(--accent); }
+  .pick--avoid .pick-name { color: var(--ink-soft); }
+
+  .pick--chosen { border-left: 3px solid var(--keep); background: var(--keep-bg); }
+  .pick--chosen .pick-rank { color: var(--keep); }
+
+  .decision {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.3rem 1.5rem;
+    border: 1px solid var(--keep);
+    border-left: 4px solid var(--keep);
+    border-radius: 3px;
+    background: var(--keep-bg);
+  }
+
+  .decision-label {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--keep);
+  }
+
+  .decision-headline {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .decision dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.3rem 1.1rem;
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+  }
+  .decision dt {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding-top: 0.18em;
+  }
+  .decision dd { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .sources { font-size: 0.83rem; color: var(--grey); max-width: var(--measure); }
+  .sources a { color: var(--grey); }
+  .sources a:hover { color: var(--accent); }
+
+  footer {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.83rem;
+    color: var(--grey);
+    max-width: var(--measure);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <a class="back-link" href="/research/">&larr; Research</a>
+
+  <nav class="rail" aria-label="Sections">
+    <div class="rail-title">Contents</div>
+    <ol>
+      <li><a href="#wishlist">Your five requirements</a></li>
+      <li><a href="#compare">Side by side</a></li>
+      <li><a href="#reviews">What reviews say</a></li>
+      <li><a href="#cold">The cold-air problem</a></li>
+      <li><a href="#missing">What else to consider</a></li>
+      <li><a href="#install">Wall or window</a></li>
+      <li><a href="#verdict">Where this lands</a></li>
+      <li><a href="#unverified">Still open</a></li>
+    </ol>
+  </nav>
+
+  <main class="flow">
+
+    <header class="masthead">
+      <div class="eyebrow">Product comparison | Home project</div>
+      <h1>A cat door with a curfew</h1>
+      <p class="standfirst">Sketch goes in and out by day and stays in from 7pm to 6am. His current door is a flap in a window screen, so the window has to be open 12 inches whenever he can use it. The goal is a door in the wall that knows him, keeps the cold out and enforces the curfew by itself.</p>
+      <div class="byline">
+        <span>Researched 28 December 2026</span>
+        <span>Current: flap in a window screen</span>
+        <span>Considering: electronic wall-mounted door</span>
+      </div>
+    </header>
+
+    <section id="wishlist">
+      <h2>Four of the five requirements are easy. Keeping cold out is the hard one</h2>
+      <p>The curfew you described, where he can come in but not go out, is a standard feature. SureFlap, PetSafe and Cat Mate all call it "in only".</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>You asked for</th><th>What's available</th></tr></thead>
+          <tbody>
+            <tr><th>Installs in a wall</th><td><span class="chip chip--keep">Yes</span> SureFlap and PetSafe publish wall instructions and sell tunnel extenders that each add 2 inches.</td></tr>
+            <tr><th>Keeps cold air out</th><td><span class="chip chip--part">Partly</span> Microchip flaps are light plastic with brush seals. Drafts are a recurring owner complaint.</td></tr>
+            <tr><th>Electronic key</th><td><span class="chip chip--keep">Yes</span> Most read the microchip a vet implants, so a collar isn't needed. A collar tag is the backup.</td></tr>
+            <tr><th>Timer for 7pm to 6am</th><td><span class="chip chip--part">Some models</span> Check the exact model. Several similar-looking ones have no timer.</td></tr>
+            <tr><th>Still lets him in after curfew</th><td><span class="chip chip--keep">Yes</span> SureFlap's manual says that after the lock time the cat "is still able to enter the house" but can't leave again.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note note--warn">
+        <span class="note-label">Easy to buy the wrong one</span>
+        <p>The best-known SureFlap, the basic <strong>Microchip Cat Flap</strong>, has no curfew setting. The <strong>DualScan</strong> can keep a particular cat in, but I found no timer in its manual. The SureFlap models with a curfew are the larger <strong>Microchip Pet Door</strong> and the two <strong>Connect</strong> models.</p>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>Side by side</h2>
+      <div class="legend">
+        <span><span class="chip chip--keep">Yes</span> meets it</span>
+        <span><span class="chip chip--part">Partly</span> with a catch</span>
+        <span><span class="chip chip--loss">No</span> doesn't meet it</span>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th></th><th>SureFlap Microchip Pet Door</th><th>SureFlap Cat Flap Connect</th><th>PetSafe SmartDoor Connected (Medium)</th><th>Cat Mate Elite 355</th><th>High Tech Pet PX-1, Wi-Fi wall version</th></tr></thead>
+          <tbody>
+            <tr><th>Price seen</th><td><span class="price">$265</span></td><td><span class="price">$338</span>; app needs a hub, often sold separately</td><td><span class="price">$350</span> plus wall adaptor and extensions</td><td><span class="price">$100–110</span></td><td><span class="price">$475</span> for the non-Wi-Fi wall version</td></tr>
+            <tr><th>Key</th><td>Microchip, or the included collar tag</td><td>Microchip or collar tag (sold separately)</td><td>Microchip or included collar key</td><td>Microchip</td><td>Battery-powered ultrasonic collar only</td></tr>
+            <tr><th>Curfew timer</th><td><span class="chip chip--keep">Yes</span> set on the door</td><td><span class="chip chip--keep">Yes</span> up to four, set in the app</td><td><span class="chip chip--keep">Yes</span> per pet, in the app</td><td><span class="chip chip--keep">Yes</span> set on the door</td><td><span class="chip chip--part">Partly</span> has timers; confirm they can switch to in-only</td></tr>
+            <tr><th>In after curfew</th><td><span class="chip chip--keep">Yes</span></td><td><span class="chip chip--keep">Yes</span></td><td><span class="chip chip--keep">Yes</span></td><td><span class="chip chip--keep">Yes</span></td><td><span class="chip chip--part">Partly</span> has an in-only mode; needs his collar on</td></tr>
+            <tr><th>Cold sealing</th><td><span class="chip chip--part">Partly</span> brush seal</td><td><span class="chip chip--part">Partly</span> brush seal</td><td><span class="chip chip--part">Partly</span> maker claims "dynamic weather sealing"</td><td><span class="chip chip--part">Partly</span></td><td><span class="chip chip--keep">Best</span> sliding panel; maker claims an air-tight seal</td></tr>
+            <tr><th>Opening</th><td>About 7 × 6¾ in</td><td>About 5⅝ × 4¾ in</td><td>7.1 × 7.8 in</td><td>Cat-sized</td><td>About 8 × 10 in</td></tr>
+            <tr><th>Power</th><td>4 C cells, 6–12 months</td><td>4 AA, up to 6 months</td><td>Batteries, or adapter sold separately</td><td>4 AA, about 12 months</td><td>Wall outlet; battery optional</td></tr>
+            <tr><th>Needs Wi-Fi or a hub</th><td>No</td><td>Yes, for the curfew</td><td>Yes, 2.4 GHz</td><td>No</td><td>Yes, for the timers</td></tr>
+            <tr><th>Owner rating</th><td>3.8 (about 5,700, Amazon)</td><td>No reliable count found</td><td>Conflicting: 4.0 (54, Best Buy), 2.8–2.9 (about 275, Amazon)</td><td>3.6 (about 1,600, Amazon)</td><td>4.1 (62, Chewy, standard PX-1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>SureFlap also makes a <strong>Pet Door Connect</strong>: the larger door with app control, <span class="price">$250</span> on Amazon without the hub, rated 3.8 from 640 ratings.</p>
+    </section>
+
+    <section id="reviews">
+      <h2>SureFlap has the best professional reviews, but no curfew model has great owner ratings</h2>
+      <p>Most "best cat door 2026" pages are affiliate lists with little sign of testing. I gave weight to these instead:</p>
+      <ul class="bullets">
+        <li><strong>PetsRadar</strong> calls the SureFlap Cat Door Connect the best microchip cat flap it has tested. Curfews are first on its list of reasons to buy.</li>
+        <li><strong>Expert Reviews</strong> gave the same model a "best buy" after using it with two cats, who learned it within a couple of days.</li>
+        <li><strong>Cats.com</strong> names SureFlap its best electronic cat door. The reviewer's cats had no trouble with it and it paired quickly.</li>
+        <li><strong>That Cat Flap Company</strong>, a UK installer, says SureFlap's reader is the most reliable it fits. It sells and installs these doors, so it isn't neutral.</li>
+      </ul>
+      <h3>What owners like</h3>
+      <ul class="bullets">
+        <li>It keeps other cats out, and the curfew means nobody has to get up to open a door.</li>
+        <li>Several report 5 to 15 years of use, and SureFlap sending replacement parts such as a motor or flap.</li>
+      </ul>
+      <h3>What owners complain about</h3>
+      <ul class="bullets">
+        <li><strong>Failures.</strong> Some doors died or stopped reading the chip within one to two years. On Australia's ProductReview site the Pet Door averages 3.2 from 30 reviews, with 37% negative.</li>
+        <li><strong>Cats locked out.</strong> One owner's cats were stuck outside for days because the door stopped sensing them.</li>
+        <li><strong>Clever cats.</strong> A few learned to claw the flap inward and slip out despite the lock.</li>
+        <li><strong>PetSafe detection and Wi-Fi.</strong> Owners describe tags and chips that register only when almost touching the door, and dropped connections.</li>
+      </ul>
+    </section>
+
+    <section id="cold">
+      <h2>Any of these beats an open window, but none seals like a closed one</h2>
+      <p>Owners disagree about SureFlap drafts. Some report almost none. Others describe a gap of about 2 mm around the flap, and one compared it to having the door slightly open all the time. I found no independent lab test of any microchip flap.</p>
+      <p>Truly insulated doors, such as the Endura Flap, have no chip reader or timer. That leaves three ways to get both:</p>
+      <ul class="bullets">
+        <li><strong>Use the wall as an airlock.</strong> Put the electronic door on the inside and a simple, light flap at the outside end of the tunnel. Owners on Mumsnet describe two-flap wall tunnels that work well, and the idea comes up on other forums too. Nobody seems to have measured the savings. Check that he can clear the first flap before meeting the second, and that the outer flap can't lock or stick.</li>
+        <li><strong>Choose the site carefully.</strong> Pick a wall sheltered from wind and rain, ideally opening into a garage, mudroom or covered porch.</li>
+        <li><strong>Buy the motorized door.</strong> The High Tech Pet panel slides in a track and drops shut, so it has no loose swinging edge. It costs more, needs an outlet and depends on a collar.</li>
+      </ul>
+    </section>
+
+    <section id="missing">
+      <h2>What was missing from the list</h2>
+      <ul class="bullets">
+        <li><strong>Use his microchip, not a collar.</strong> A cat's collar should be a breakaway, which means it will come off sometimes. If the key is on it, he's locked out. If he isn't chipped, that's worth doing anyway.</li>
+        <li><strong>His weight.</strong> SureFlap recommends its larger Pet Door for cats over 5 kg (11 lb) and the smaller Cat Flap below that.</li>
+        <li><strong>A plan for when the door fails.</strong> Dead batteries or a missed chip could leave him out overnight. Give him outdoor shelter, and consider a cheap camera or a Connect model that reports when he comes in.</li>
+        <li><strong>The clock.</strong> The standard SureFlap Pet Door loses the time when its batteries are changed and has to be reset for daylight saving. Forget, and the curfew is wrong or off.</li>
+        <li><strong>The curfew doesn't bring him home.</strong> It only stops him leaving. Dinner just before 7pm is the usual fix.</li>
+        <li><strong>7pm may be late in winter.</strong> Cats are most active at dawn and dusk, and Cats Protection recommends keeping them in at night. In winter it's dark well before 7pm, so consider an earlier winter lock time.</li>
+        <li><strong>Followers and prey.</strong> The lock stays open briefly after he passes, so another animal can occasionally slip in behind him. If he brings home mice, OnlyCat (<span class="price">$358–649</span>) uses a camera to refuse entry when he's carrying something. It has curfews and wall instructions, but needs mains power, and the cheaper version needs a subscription.</li>
+        <li><strong>Training time.</strong> The lock clicks, which scares some cats. PetSafe suggests allowing 4 to 6 weeks. SureFlap suggests taping the flap open at first.</li>
+      </ul>
+    </section>
+
+    <section id="install">
+      <h2>Try it in the window before cutting the wall</h2>
+      <p>SureFlap itself advises testing its cat flap with your cat before making permanent changes. You already have a good test spot: replace the screen insert with a rigid insulated panel that fills the 12-inch opening, and mount the new door in that. The larger SureFlap's frame is about 10¼ × 11 inches, so it should just fit.</p>
+      <p>This ends the open-window problem right away and shows whether he accepts the door and how drafty it is. If it works well enough, you may not need the wall. Secure the partly open window so it can't be raised from outside.</p>
+      <h3>If you go through the wall</h3>
+      <div class="steps">
+        <div class="step"><div class="step-body"><p><strong>Find what's inside first.</strong> Locate studs, then open a small inspection hole to check for wires and pipes. The larger SureFlap needs a hole about 8⅛ × 9³⁄₁₆ inches, which fits between studs at standard 16-inch spacing.</p></div></div>
+        <div class="step"><div class="step-body"><p><strong>Check for metal.</strong> Metal near the tunnel shortens the chip reader's range. For metal doors, SureFlap says to leave about an inch of clearance. Metal siding, foil-faced insulation and stucco mesh deserve the same caution.</p></div></div>
+        <div class="step"><div class="step-body"><p><strong>Measure the wall's full thickness.</strong> The SureFlap tunnel is 2¾ inches deep and each extender adds 2. A wall 6½ inches thick would need two.</p></div></div>
+        <div class="step"><div class="step-body"><p><strong>Cut from each side, sloping down to the outside.</strong> SureFlap says to cut the inside first, then set the outside hole slightly lower so rain drains out.</p></div></div>
+        <div class="step"><div class="step-body"><p><strong>Box in, insulate and seal.</strong> Frame the opening, insulate around the tunnel, flash the outside so water sheds over the siding, and seal the top and sides of the outer frame. Don't glue the door in, because you'll need to replace it someday.</p></div></div>
+        <div class="step"><div class="step-body"><p><strong>Set the height for him.</strong> The bottom of the hole goes at his belly height. Add a step outside if the ground is lower.</p></div></div>
+      </div>
+    </section>
+
+    <section id="verdict">
+      <h2>Where this lands</h2>
+      <div class="picks">
+        <div class="pick pick--lead">
+          <span class="pick-rank">Best fit</span>
+          <div class="pick-name">SureFlap Microchip Pet Door <span class="cost">≈ $265 plus extenders</span></div>
+          <p>It does the exact curfew you described, from the door itself, with no app, hub or Wi-Fi to fail. It reads his chip and comes with a collar tag. It's the right call if you can put it somewhere sheltered or add a second flap for the cold.</p>
+        </div>
+        <div class="pick">
+          <span class="pick-rank">If you want to know he's home</span>
+          <div class="pick-name">SureFlap Connect <span class="cost">≈ $250–340, plus hub if not included</span></div>
+          <p>The reviewers' favorite. It has the same curfew, plus alerts when he comes and goes. Get the Cat Flap size if he's under 11 lb and the Pet Door size if he's over.</p>
+        </div>
+        <div class="pick">
+          <span class="pick-rank">If cold matters most</span>
+          <div class="pick-name">High Tech Pet PX-1, Wi-Fi wall version <span class="cost">≈ $475 or more</span></div>
+          <p>It has the best seal on paper, but he must wear its collar. Confirm the timer can do in-only before buying.</p>
+        </div>
+      </div>
+      <p>I'd skip two others. The PetSafe SmartDoor matches your list on paper, but its detection and Wi-Fi complaints are the kind that leave a cat outside. The Cat Mate Elite is the bargain, and its manual even uses a 19:00 to 06:00 curfew as its example, but it has the lowest rating of the six doors in one comparison.</p>
+      <h3>Before buying</h3>
+      <ol class="bullets">
+        <li>Confirm he's microchipped, and weigh him.</li>
+        <li>Pick the wall, then check its thickness, wiring and any metal.</li>
+        <li>Buy from a store with easy returns and run the window trial for a few weeks.</li>
+      </ol>
+    </section>
+
+    <section id="unverified">
+      <h2>What's still open</h2>
+      <div class="unverified">
+        <ul class="bullets">
+          <li>Sketch's weight and whether he has a microchip.</li>
+          <li>The wall: its thickness, siding, exposure and how cold your winters get.</li>
+          <li>Whether the High Tech Pet timers can switch to in-only, and the Wi-Fi wall version's current price.</li>
+          <li>How drafty each door really is. The evidence is owner reports and manufacturer claims.</li>
+          <li>Hub pricing. Reviews put it anywhere from $49 to $80, and some listings include it.</li>
+          <li>Some store and review pages, and the Cat Mate manual, blocked direct reading. For those I relied on search excerpts, so check ratings and prices before you buy.</li>
+          <li>The window trial is my suggestion, not a setup SureFlap documents.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p class="sources">Sources:
+        <a href="https://media.surepetcare.com/website/support/manuals/5/multi-lang/manual.pdf">Sure Petcare — Microchip Pet Door manual</a> ·
+        <a href="https://www.surepetcare.com/en-us/pet-doors/microchip-pet-door">Sure Petcare — Microchip Pet Door</a> ·
+        <a href="https://www.surepetcare.com/en-us/pet-doors/microchip-cat-flap-connect">Sure Petcare — Cat Flap Connect</a> ·
+        <a href="https://www.surepetcare.com/en-us/pet-doors/microchip-pet-door-connect">Sure Petcare — Pet Door Connect</a> ·
+        <a href="https://www.surepetcare.com/en-us/accessories">Sure Petcare — accessories</a> ·
+        <a href="https://www.zooplus.com/pictures/product/SureflapDualScanCatFlapUserManual.pdf">SureFlap — DualScan manual</a> ·
+        <a href="https://m.media-amazon.com/images/I/B1P5et7CduS.pdf">SureFlap — Microchip Cat Flap manual</a> ·
+        <a href="https://www.petsafe.com/p/smartdoor-connected/ZPA19-17253/">PetSafe — SmartDoor Connected</a> ·
+        <a href="https://support.petsafe.net/articles/how-to-set-up-edit-or-delete-a-schedule-on-my-petsafe-smartdoor-connected-pet-door/">PetSafe — schedules</a> ·
+        <a href="https://support.petsafe.net/articles/how-to-install-my-petsafe-smartdoor-connected-pet-door-in-a-wall-that-does-not-contain-metal/">PetSafe — wall installation</a> ·
+        <a href="https://support.petsafe.net/product-support/smartdoor-connected-pet-door/">PetSafe — SmartDoor support</a> ·
+        <a href="https://www.manualslib.com/manual/2470467/Cat-Mate-Elite-355.html">Cat Mate — Elite 355 manual</a> ·
+        <a href="https://www.robotshop.com/products/cat-mate-elite-microchip-cat-door-w-timer-control">RobotShop — Cat Mate Elite 355</a> ·
+        <a href="https://images.homedepot-static.com/catalog/pdfImages/cf/cf154800-58ba-4c0a-82ff-d3d91bddcb02.pdf">High Tech Pet — Power Pet manual</a> ·
+        <a href="https://www.tractorsupply.com/tsc/product/high-tech-pet-medium-opening-power-pet-door-for-wall-installations-px-1w-1969888">Tractor Supply — PX-1W</a> ·
+        <a href="https://www.tractorsupply.com/tsc/product/high-tech-pet-medium-opening-power-pet-door-for-wall-installations-wi-fi-smartphone-controlled-px-1wfw-1972812">Tractor Supply — PX-1 Wi-Fi wall version</a> ·
+        <a href="https://www.petsmart.com/dog/crates-gates-and-containment/dog-doors-and-gates/high-tech-pet-wi-fi-enabled-smartphone-controlled-electronic-patio-dog-and--regular-cat-door-67942.html">PetSmart — High Tech Pet Wi-Fi door</a> ·
+        <a href="https://www.chewy.com/high-tech-pet-products-px-1-power-pet/dp/138704">Chewy — PX-1</a> ·
+        <a href="https://www.onlycat.com/store/">OnlyCat — store</a> ·
+        <a href="https://help.onlycat.com/en/category/general-questions-9uyjf5/">OnlyCat — help desk</a> ·
+        <a href="https://enduraflap.com/pages/best-pet-door">Endura Flap</a> ·
+        <a href="https://petsradar.com/reviews/sureflap-microchip-cat-flap-connect-review">PetsRadar — Connect review</a> ·
+        <a href="https://www.expertreviews.co.uk/archived/sureflap-microchip-cat-flap-connect-review">Expert Reviews — Connect review</a> ·
+        <a href="https://cats.com/best-cat-door">Cats.com — best cat doors</a> ·
+        <a href="https://thatcatflapcompany.co.uk/blog/best-microchip-cat-door-us">That Cat Flap Company — US ranking</a> ·
+        <a href="https://limecats.com/reviews/best-microchip-cat-door">LimeCats — six systems and Amazon ratings</a> ·
+        <a href="https://www.productreview.com.au/listings/microchip-pet-door">ProductReview — Pet Door</a> ·
+        <a href="https://www.zooplus.co.uk/feedback/shop/cats/cat_flaps_nets/microchip_cat_flaps/333769">Zooplus — Pet Door owner reviews</a> ·
+        <a href="https://www.zooplus.co.uk/feedback/shop/cats/cat_flaps_nets/microchip_cat_flaps/138700?stars=2">Zooplus — Cat Flap owner reviews</a> ·
+        <a href="https://acfc.org/best-smart-pet-doors/">ACFC — smart pet doors</a> ·
+        <a href="https://www.bestbuy.com/site/6614785.p?skuId=6614785">Best Buy — SmartDoor</a> ·
+        <a href="https://www.amazon.co.uk/PetSafe-SmartDoor-Connected-Smartphone-Controlled/dp/B0BK9S5R7Y">Amazon UK — SmartDoor</a> ·
+        <a href="https://www.chewy.com/petsafe-connected-smart-dog-door/dp/804686">Chewy — SmartDoor</a> ·
+        <a href="https://www.petsmart.com/dog/crates-gates-and-containment/dog-doors-and-gates/sure-petcare-sureflap-microchip-pet-door---dog-and-cat-pet-door-92926.html">PetSmart — SureFlap Pet Door</a> ·
+        <a href="https://trackpin.co/p/B071PDLN8L">TrackPin — Pet Door Connect price</a> ·
+        <a href="https://www.chewy.com/sureflap-microchip-cat-door-connect/dp/187538">Chewy — Cat Door Connect</a> ·
+        <a href="https://www.mumsnet.com/talk/the_litter_tray/2208323-Draught-proofing-on-cat-flaps">Mumsnet — draught-proofing</a> ·
+        <a href="https://www.mumsnet.com/talk/the_litter_tray/4424083-cat-flap-in-wall-how-many-flaps">Mumsnet — two flaps in a wall</a> ·
+        <a href="https://permies.com/t/173662/drafty-cat-door">Permies — less drafty cat door</a> ·
+        <a href="https://www.halepetdoor.com/?p=20839">Hale Pet Door — wall model instructions</a> · <a href="https://engineerfix.com/how-to-install-a-dog-door-in-a-wall/">EngineerFix — pet door in a wall</a> ·
+        <a href="https://www.cats.org.uk/cats-at-night">Cats Protection — cats at night</a> ·
+        <a href="https://www.cats.org.uk/help-and-advice/home-and-environment/keeping-cats-safe-outside">Cats Protection — safe outside</a>
+      </p>
+      <p>Researched with Claude, 28 December 2026. Prices are US retail prices seen in December 2026 unless noted, and will change.</p>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>
